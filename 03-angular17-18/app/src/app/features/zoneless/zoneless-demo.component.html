@@ -1,0 +1,31 @@
+<h1>Zoneless change detection <span class="tag v18">v18 experimental</span></h1>
+<p>This whole app is bootstrapped with <code>provideExperimentalZonelessChangeDetection()</code> and without zone.js.</p>
+
+<div class="grid">
+  <section class="card">
+    <h3>1. Signal updated by setInterval</h3>
+    <button class="toggle" (click)="running() ? stopTicking() : startTicking()">{{ running() ? 'Stop' : 'Start' }} ticking</button>
+    <p>ticks = <b class="ticks">{{ ticks() }}</b> ({{ status() }})</p>
+    <p>&#10003; Renders: setting a signal schedules change detection.</p>
+  </section>
+
+  <section class="card">
+    <h3>2. Plain field mutated in setTimeout</h3>
+    <p>plainCounter = <b class="plain">{{ plainCounter }}</b></p>
+    <button class="bump-plain" (click)="bumpPlainLater()">plainCounter++ (in setTimeout)</button>
+    <p>&#10007; The view does NOT update after the timeout (no zone to notice it). It only "catches up" the next time
+      something else triggers CD (e.g. the ticking signal in card 1 while running, or another click).</p>
+  </section>
+
+  <section class="card">
+    <h3>3. Plain field + markForCheck()</h3>
+    <p>markedCounter = <b class="marked">{{ markedCounter }}</b></p>
+    <button class="bump-marked" (click)="bumpMarkedLater()">markedCounter++ + markForCheck()</button>
+  </section>
+
+  <section class="card">
+    <h3>4. async/await result into a signal</h3>
+    <button class="load" (click)="loadData()">Load</button>
+    <p class="async-result">{{ asyncResult() ?? 'not loaded' }}</p>
+  </section>
+</div>

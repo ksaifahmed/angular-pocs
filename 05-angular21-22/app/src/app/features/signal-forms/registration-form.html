@@ -1,0 +1,76 @@
+<h2>Signal Forms <small>(experimental in v21 → stable in v22, <code>&#64;angular/forms/signals</code>)</small></h2>
+
+<form class="card" (submit)="onSubmit($event)" novalidate>
+  <div class="field">
+    <label for="username">Username</label>
+    <input id="username" [formField]="regForm.username" autocomplete="off" />
+    @if (regForm.username().pending()) { <span class="pending">checking availability…</span> }
+    @if (regForm.username().touched()) {
+      @for (e of regForm.username().errors(); track e.kind) { <p class="error" [attr.data-error]="e.kind">{{ e.message }}</p> }
+    }
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" [formField]="regForm.email" />
+    @if (regForm.email().touched()) {
+      @for (e of regForm.email().errors(); track e.kind) { <p class="error" [attr.data-error]="e.kind">{{ e.message }}</p> }
+    }
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" type="password" [formField]="regForm.password" />
+    @if (regForm.password().touched()) {
+      @for (e of regForm.password().errors(); track e.kind) { <p class="error" [attr.data-error]="e.kind">{{ e.message }}</p> }
+    }
+  </div>
+
+  <div class="field">
+    <label for="confirmPassword">Confirm password</label>
+    <input id="confirmPassword" type="password" [formField]="regForm.confirmPassword" />
+    @if (regForm.confirmPassword().touched()) {
+      @for (e of regForm.confirmPassword().errors(); track e.kind) { <p class="error" [attr.data-error]="e.kind">{{ e.message }}</p> }
+    }
+  </div>
+
+  <div class="field">
+    <label for="age">Age</label>
+    <input id="age" type="number" [formField]="regForm.age" />
+    @if (regForm.age().touched()) {
+      @for (e of regForm.age().errors(); track e.kind) { <p class="error" [attr.data-error]="e.kind">{{ e.message }}</p> }
+    }
+  </div>
+
+  <div class="field">
+    <label><input id="newsletter" type="checkbox" [formField]="regForm.newsletter" /> Subscribe to newsletter</label>
+    <label for="topic">Topic (enabled only when subscribed)</label>
+    <input id="topic" [formField]="regForm.newsletterTopic" />
+    @if (regForm.newsletterTopic().touched()) {
+      @for (e of regForm.newsletterTopic().errors(); track e.kind) { <p class="error" [attr.data-error]="e.kind">{{ e.message }}</p> }
+    }
+  </div>
+
+  <div class="field">
+    <label><input id="terms" type="checkbox" [formField]="regForm.acceptTerms" /> I accept the terms</label>
+    @if (regForm.acceptTerms().touched()) {
+      @for (e of regForm.acceptTerms().errors(); track e.kind) { <p class="error" [attr.data-error]="e.kind">{{ e.message }}</p> }
+    }
+  </div>
+
+  <p>
+    valid: <b id="valid">{{ regForm().valid() }}</b> · invalid: {{ regForm().invalid() }} ·
+    pending: {{ regForm().pending() }} · dirty: {{ regForm().dirty() }} · submitting: {{ regForm().submitting() }}
+  </p>
+  <button type="submit" id="submit">Register</button>
+  <button type="button" (click)="reset()">Reset</button>
+</form>
+
+@if (submitted(); as s) {
+  <p class="ok" id="success">Registered {{ s.username }} ({{ s.email }})</p>
+}
+
+<details>
+  <summary>Live model (the signal is the source of truth)</summary>
+  <pre>{{ model() | json }}</pre>
+</details>

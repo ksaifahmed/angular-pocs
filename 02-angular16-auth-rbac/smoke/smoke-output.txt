@@ -1,0 +1,32 @@
+Smoke test against http://localhost:5080
+
+PASS  login with wrong password -> 401  -> 401
+PASS  login alice -> 200  -> role="Admin" department=it expiresIn=30s
+PASS  login bob -> 200  -> role="Manager" department=finance expiresIn=30s
+PASS  login carol -> 200  -> role="User" department=sales expiresIn=30s
+PASS  GET /api/public/info anonymous -> 200
+PASS  GET /api/me without token -> 401  -> 401
+PASS  GET /api/admin/stats as alice -> 200  -> 200
+PASS  GET /api/admin/stats as bob -> 403  -> 403
+PASS  GET /api/admin/stats as carol -> 403  -> 403
+PASS  GET /api/manager/team as alice -> 200  -> 200
+PASS  GET /api/manager/team as bob -> 200  -> 200
+PASS  GET /api/manager/team as carol -> 403  -> 403
+PASS  GET /api/finance/reports as alice -> 403  -> 403
+PASS  GET /api/finance/reports as bob -> 200  -> 200
+PASS  GET /api/finance/reports as carol -> 403  -> 403
+
+... waiting 29 s for carol's access token to expire ...
+PASS  GET /api/me with expired token -> 401  -> 401 www-authenticate=Bearer error="invalid_token", error_description="The token expired at '11/26/2026 08:28:33'"
+PASS  POST /auth/refresh -> 200 with rotated refresh token
+PASS  GET /api/me with refreshed token -> 200  -> {"name":"Carol User","username":"carol","roles":["User"],"department":"sales","isAdmin":false}
+PASS  reuse of rotated refresh token -> 401  -> 401
+PASS  newest token of the family revoked after reuse detection -> 401  -> 401
+PASS  GET /files/report -> 200  -> content-type=text/csv; charset=utf-8 bytes=608284
+        content-disposition=attachment; filename=Quartalsbericht-Z_rich.csv; filename*=UTF-8''Quartalsbericht-Z%C3%BCrich.csv
+        access-control-expose-headers=Content-Disposition
+PASS  Content-Disposition exposed via CORS
+PASS  GET /files/broken -> ProblemDetails  -> 404 {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Report not available","status":404,"detail":"The requested report has not been generated yet.","reportId":"missing-2024-Q3","traceId":"00-bab841bf96fb7cfa772d0e340aa32ca7-b37e1d5adb3ebae2-00"}
+PASS  POST /api/profile invalid -> 400 ValidationProblemDetails  -> {"displayName":["Display name is required."],"email":["Email is not a valid address."],"age":["Age must be between 18 and 120."],"website":["Website must be an absolute http(s) URL."]}
+
+ALL SMOKE CHECKS PASSED

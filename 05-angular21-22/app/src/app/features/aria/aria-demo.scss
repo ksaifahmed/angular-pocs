@@ -1,0 +1,8 @@
+[ngTabList] { display: flex; gap: .25rem; list-style: none; padding: 0; margin: 0 0 .5rem; border-bottom: 2px solid #ddd; }
+[ngTab] { padding: .4rem .8rem; cursor: pointer; border-radius: 6px 6px 0 0; }
+[ngTab][aria-selected='true'] { background: #5b3cc4; color: #fff; }
+[ngTab]:focus-visible, [ngOption]:focus-visible { outline: 2px solid #ff9800; }
+[ngTabPanel][inert] { display: none; }
+[ngListbox] { list-style: none; padding: 0; max-width: 14rem; border: 1px solid #ccc; border-radius: 6px; }
+[ngOption] { padding: .35rem .6rem; cursor: pointer; }
+[ngOption][aria-selected='true'] { background: #e8e1fb; }

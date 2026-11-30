@@ -1,0 +1,34 @@
+# Dev loop: source bind-mounted, node_modules in a named volume (fast on Windows).
+#   docker compose run --rm install
+#   docker compose run --rm build
+#   docker compose run --rm test
+#   docker compose up serve        -> http://localhost:4204
+services:
+  dev: &dev
+    build:
+      context: .
+      target: base
+    image: ng1920-poc-base
+    working_dir: /app
+    volumes:
+      - ./app:/app
+      - ng1920_node_modules:/app/node_modules
+    environment:
+      - CHROME_BIN=/usr/bin/chromium
+      - NG_CLI_ANALYTICS=false
+  install:
+    <<: *dev
+    command: npm install
+  build:
+    <<: *dev
+    command: npx ng build
+  test:
+    <<: *dev
+    command: npx ng test --watch=false --browsers=ChromeHeadlessCI
+  serve:
+    <<: *dev
+    ports:
+      - "4204:4204"
+    command: npx ng serve --host 0.0.0.0 --port 4204 --poll 2000
+volumes:
+  ng1920_node_modules:

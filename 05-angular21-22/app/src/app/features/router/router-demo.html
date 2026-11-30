@@ -1,0 +1,16 @@
+<h2>Router <small>(RouterLink <code>browserUrl</code> v22 · <code>isActive()</code> v21.1)</small></h2>
+<section class="card">
+  <ul>
+    <li><a id="link-user1" routerLink="/router/users/1">/router/users/1</a></li>
+    <li>
+      <a id="link-masked" [routerLink]="['/router/users', 2]" [browserUrl]="maskedUrl()">
+        /router/users/2 shown in the address bar as {{ maskedUrl() }}
+      </a>
+    </li>
+  </ul>
+  <p>router.url: <code id="router-url">{{ routerUrl() }}</code></p>
+  <p>browser (Location.path()): <code id="browser-path">{{ browserPath() }}</code></p>
+  <p>isActive('/router/users') (subset): <b id="any-user-active">{{ anyUserActive() }}</b></p>
+  <p>isActive('/router/users/1', exact): <b id="user1-active">{{ user1Active() }}</b></p>
+  <router-outlet />
+</section>

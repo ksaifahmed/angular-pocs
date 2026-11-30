@@ -1,0 +1,62 @@
+<h1>Built-in control flow <span class="tag">v17 preview</span><span class="tag v18">v18 stable</span></h1>
+<div class="grid">
+  <section class="card" id="if-demo">
+    <h3>&#64;if / &#64;else if / &#64;else</h3>
+    <button (click)="toggleLogin()">{{ loggedIn() ? 'Log out' : 'Log in' }}</button>
+    <select [value]="role()" (change)="role.set($any($event.target).value)">
+      @for (r of roles; track r) { <option [value]="r">{{ r }}</option> }
+    </select>
+    @if (!loggedIn()) {
+      <p class="status">Please log in.</p>
+    } @else if (role() === 'admin') {
+      <p class="status">Welcome, administrator.</p>
+    } @else {
+      <p class="status">Welcome, {{ role() }}.</p>
+    }
+    <!-- `as` alias: capture an expression result once -->
+    @if (remaining(); as count) {
+      <p class="remaining">{{ count }} task(s) remaining</p>
+    } @else {
+      <p class="remaining">All done!</p>
+    }
+  </section>
+
+  <section class="card" id="switch-demo">
+    <h3>&#64;switch</h3>
+    @switch (role()) {
+      @case ('admin') { <p class="perm">Full access</p> }
+      @case ('editor') { <p class="perm">Can edit content</p> }
+      @case ('viewer') { <p class="perm">Read-only</p> }
+      @default { <p class="perm">No access</p> }
+    }
+  </section>
+
+  <section class="card" id="for-demo">
+    <h3>&#64;for with track + &#64;empty</h3>
+    <button (click)="add()">Add</button>
+    <button (click)="reverse()">Reverse</button>
+    <button (click)="clear()">Clear</button>
+    <ul>
+      @for (todo of todos(); track todo.id; let i = $index, first = $first, last = $last, count = $count) {
+        <li class="todo" [attr.data-id]="todo.id" [class.first]="first" [class.last]="last">
+          <input type="checkbox" [checked]="todo.done" (change)="toggle(todo.id)" />
+          {{ i + 1 }}/{{ count }} — {{ todo.title }}
+        </li>
+      } @empty {
+        <li class="empty">Nothing to do 🎉</li>
+      }
+    </ul>
+  </section>
+</div>
+
+<h2>Before (v16 structural directives) vs after</h2>
+<div class="grid">
+  <section class="card">
+    <h3>Before: *ngIf / *ngFor / [ngSwitch]</h3>
+    <app-legacy-control-flow [loggedIn]="loggedIn()" [role]="role()" [todos]="todos()" />
+  </section>
+  <section class="card">
+    <h3>After: output of <code>ng g &#64;angular/core:control-flow</code></h3>
+    <app-migrated-control-flow [loggedIn]="loggedIn()" [role]="role()" [todos]="todos()" />
+  </section>
+</div>

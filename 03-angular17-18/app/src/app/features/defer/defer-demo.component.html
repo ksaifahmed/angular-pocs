@@ -1,0 +1,64 @@
+<h1>Deferrable views <span class="tag">v17 preview</span><span class="tag v18">v18 stable</span></h1>
+<p>Open DevTools → Network: each block loads the <code>heavy-chart</code> chunk only when its trigger fires.</p>
+
+<div class="grid">
+  <!-- 1. on interaction + prefetch on hover -->
+  <section class="card" id="interaction">
+    <h3>on interaction, prefetch on hover</h3>
+    @defer (on interaction; prefetch on hover) {
+      <app-heavy-chart label="interaction" />
+    } @placeholder {
+      <div class="placeholder">Click me to load the chart</div>
+    } @loading (after 100ms; minimum 500ms) {
+      <div class="loading">Loading…</div>
+    } @error {
+      <p class="error">Failed to load the chart chunk.</p>
+    }
+  </section>
+
+  <!-- 2. on idle (default trigger when none given) -->
+  <section class="card" id="idle">
+    <h3>on idle</h3>
+    @defer (on idle) {
+      <app-heavy-chart label="idle" />
+    } @placeholder (minimum 300ms) {
+      <div class="placeholder">Waiting for the browser to be idle…</div>
+    }
+  </section>
+
+  <!-- 3. on timer -->
+  <section class="card" id="timer">
+    <h3>on timer(2s)</h3>
+    @defer (on timer(2s)) {
+      <app-heavy-chart label="timer" />
+    } @placeholder {
+      <div class="placeholder">Appears after 2 seconds</div>
+    }
+  </section>
+
+  <!-- 4. `when` condition + interaction on a separate trigger element -->
+  <section class="card" id="when">
+    <h3>when condition / on interaction(ref)</h3>
+    <button #loadBtn>Interaction trigger (template ref)</button>
+    <button (click)="showChart.set(true)">Set when-condition</button>
+    @defer (when showChart(); on interaction(loadBtn)) {
+      <app-heavy-chart label="when / interaction(ref)" />
+    } @placeholder {
+      <div class="placeholder">Either button loads it</div>
+    }
+  </section>
+</div>
+
+<div class="spacer">↓ scroll down — the block below uses <code>on viewport</code> ↓</div>
+
+<section class="card" id="viewport">
+  <h3>on viewport; prefetch on idle</h3>
+  @defer (on viewport; prefetch on idle) {
+    <app-heavy-chart label="viewport" />
+  } @placeholder {
+    <!-- `on viewport` needs exactly one root element in @placeholder to observe -->
+    <div class="placeholder">I will be replaced when scrolled into view</div>
+  } @loading {
+    <div class="loading">Loading viewport chart…</div>
+  }
+</section>

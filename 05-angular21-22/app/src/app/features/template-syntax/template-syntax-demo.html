@@ -1,0 +1,62 @@
+<h2>Template syntax additions</h2>
+
+<section class="card">
+  <h3>Arrow functions in expressions</h3>
+  <p id="arrow">{{ words().filter((w) => w.length > 2).map((w) => w.toUpperCase()).join(' ') }}</p>
+  <button type="button" id="add-word" (click)="words.update((ws) => [...ws, 'new'])">add word (arrow + spread in a listener)</button>
+</section>
+
+<section class="card">
+  <h3>Spread (array &amp; object)</h3>
+  <p id="spread-array">{{ [...base(), ...extra()].join(', ') }}</p>
+  @let promoted = { ...user(), role: 'owner' };
+  <p id="spread-object">{{ promoted.name }} is {{ promoted.role }} (was {{ user().role }})</p>
+</section>
+
+<section class="card">
+  <h3><code>instanceof</code></h3>
+  <p id="instanceof">
+    @if (failure() instanceof ApiError) { API error } @else { other error }
+  </p>
+</section>
+
+<section class="card">
+  <h3>Comments inside tags (v22)</h3>
+  <button
+    type="button"
+    id="commented"
+    /* block comment between attributes */
+    (click)="n.set(n() + 1)" // line comment
+  >
+    n = {{ n() }}, n ** 2 = {{ n() ** 2 }}, typeof n: {{ typeof n() }}, 'name' in user: {{ 'name' in user() }}
+  </button>
+</section>
+
+<section class="card">
+  <h3>Exhaustive <code>&#64;switch</code> with <code>&#64;default never;</code></h3>
+  <button type="button" (click)="toggleShape()">toggle shape</button>
+  <p id="shape">
+    @let kind = shape().kind;
+    @switch (kind) {
+      @case ('circle') { circle }
+      @case ('square') { square }
+      @default never;
+    }
+  </p>
+</section>
+
+<section class="card">
+  <h3>Template literals</h3>
+  <p id="tpl-literal">{{ `${user().name} has ${base().length} items` }}</p>
+</section>
+
+<section class="card">
+  <h3>Error boundaries: <code>&#64;boundary</code> / <code>&#64;error</code></h3>
+  <button type="button" id="show-boom" (click)="showBoom.set(true)">render a failing component</button>
+  @boundary {
+    @if (showBoom()) { <app-boom /> } @else { <p id="boundary-ok">all good</p> }
+  } @error (let e = $error, r = $reset) {
+    <p id="boundary-error" class="error">Caught: {{ e }}</p>
+    <button type="button" id="boundary-reset" (click)="showBoom.set(false); r()">reset</button>
+  }
+</section>

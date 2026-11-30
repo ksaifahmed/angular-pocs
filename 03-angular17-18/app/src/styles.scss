@@ -1,0 +1,14 @@
+/* Global styles (kept global so component styles stay under the 2kB budget) */
+* { box-sizing: border-box; }
+body { font-family: system-ui, Segoe UI, Roboto, sans-serif; margin: 0; color: #1d2433; background: #f6f7fb; }
+main { padding: 1rem 2rem; max-width: 1100px; }
+h1, h2, h3 { margin: .6rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+.card { background: #fff; border: 1px solid #dde1ea; border-radius: 8px; padding: 1rem; }
+.tag { display: inline-block; font-size: .75rem; padding: 0 .4rem; border-radius: 4px; background: #e6ecff; color: #2a3f9d; margin-left: .3rem; }
+.tag.v18 { background: #e7f7ec; color: #1f7a3a; }
+.placeholder, .loading { padding: 1rem; border: 2px dashed #b8bfd0; border-radius: 6px; color: #6b7387; }
+.error { color: #b3261e; }
+button { margin: .2rem .2rem .2rem 0; padding: .3rem .7rem; border-radius: 4px; border: 1px solid #9aa3b8; background: #fff; cursor: pointer; }
+pre.log { background: #10131a; color: #c8f7c5; padding: .5rem; border-radius: 6px; max-height: 220px; overflow: auto; font-size: .8rem; }
+.spacer { height: 900px; display: flex; align-items: flex-end; color: #6b7387; }

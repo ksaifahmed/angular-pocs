@@ -1,0 +1,11 @@
+:host { display: block; font-family: system-ui, sans-serif; color: #1d1d1f; }
+.shell-header { padding: 1rem 1.5rem; background: #2b1b4f; color: #fff;
+  h1 { margin: 0; font-size: 1.4rem; } .sub { margin: .25rem 0 0; opacity: .9; } }
+.zoneless-btn { margin-left: .5rem; }
+.shell { display: grid; grid-template-columns: 16rem 1fr; min-height: calc(100vh - 5rem); }
+nav { background: #f3f0fa; padding: 1rem;
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { display: block; padding: .4rem .6rem; border-radius: 6px; color: inherit; text-decoration: none; }
+  a.active { background: #5b3cc4; color: #fff; }
+  small { opacity: .7; font-size: .7rem; } }
+main { padding: 1rem 2rem; }

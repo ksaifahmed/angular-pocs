@@ -1,0 +1,15 @@
+<h2><code>injectAsync()</code> (v22) &amp; <code>debounced()</code> (v22, experimental)</h2>
+<section class="card">
+  <h3>injectAsync — lazy-loaded service</h3>
+  <button type="button" id="export" (click)="exportReport()">Export report (loads the service chunk)</button>
+  <p id="exported">{{ exported() }}</p>
+</section>
+<section class="card">
+  <h3>debounced</h3>
+  <label>Search <input id="search" #s (input)="query.set(s.value)" /></label>
+  <p>raw: <b id="raw">{{ query() }}</b></p>
+  <p>
+    debounced: <b id="debounced">{{ debouncedQuery.hasValue() ? debouncedQuery.value() : '' }}</b>
+    (status <span id="debounced-status">{{ debouncedQuery.status() }}</span>)
+  </p>
+</section>

@@ -1,0 +1,35 @@
+<h1>Angular 18 misc <span class="tag v18">v18</span></h1>
+
+<div class="grid">
+  <section id="fallback">
+    <h3>ng-content fallback content <span class="tag v18">18.0</span></h3>
+    <app-card id="card-empty" />
+    <app-card id="card-full">
+      <h4 cardTitle>Custom title</h4>
+      <p>Projected body text.</p>
+      <span cardFooter>Custom footer</span>
+    </app-card>
+  </section>
+
+  <section class="card" id="form-events">
+    <h3>Unified form events: control.events <span class="tag v18">18.0</span></h3>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <input formControlName="email" placeholder="email" />
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </form>
+    <button (click)="clearLog()">Clear log</button>
+    <pre class="log">{{ events().join('\n') || 'type, blur, submit or reset...' }}</pre>
+  </section>
+
+  <section class="card" id="let-demo">
+    <h3>&#64;let template variables <span class="tag v18">18.1 dev preview</span></h3>
+    @let u = user();
+    @let fullName = u.first + ' ' + u.last;
+    @let total = u.orders[0] + u.orders[1] + u.orders[2];
+    <p>Hello <b class="full-name">{{ fullName }}</b></p>
+    <p>Order total: <b class="total">{{ total }}</b> ({{ u.orders.length }} orders)</p>
+    @let emailCtrl = form.controls.email;
+    <p>email valid? <b class="email-valid">{{ emailCtrl.valid }}</b></p>
+  </section>
+</div>

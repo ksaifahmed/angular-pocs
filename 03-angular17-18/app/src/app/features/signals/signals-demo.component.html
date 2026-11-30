@@ -1,0 +1,42 @@
+<h1>Signal inputs, model, output &amp; queries <span class="tag">17.1-17.3 dev preview</span></h1>
+<p>Active tab (query param &rarr; signal input via withComponentInputBinding): <b class="tab">{{ tab() }}</b></p>
+
+<div class="grid">
+  <section class="card" id="inputs">
+    <h3>input() / input.required() / output()</h3>
+    <app-counter [start]="count()" step="2" counterLabel="Main" (changed)="onChanged($event)" />
+    <app-counter [start]="100" disabled counterLabel="Disabled" />
+    @for (n of extraCounters(); track $index) {
+      <app-counter [start]="n" counterLabel="Extra" />
+    }
+    <button class="add-counter" (click)="addCounter()">Add counter</button>
+    <pre class="log">{{ log().join('\n') || 'click + / -' }}</pre>
+  </section>
+
+  <section class="card" id="model">
+    <h3>model() two-way binding</h3>
+    <app-rating [(value)]="rating" />
+    <p>Parent sees rating = <b class="rating-value">{{ rating() }}</b></p>
+    <button class="set-rating" (click)="rating.set(5)">Parent sets 5</button>
+  </section>
+
+  <section class="card" id="queries">
+    <h3>viewChild / viewChildren / contentChild</h3>
+    <input #nameInput placeholder="viewChild('nameInput')" />
+    <button (click)="focusName()">Focus via viewChild</button>
+    <p>viewChild.required(CounterComponent).label() = <b class="first-label">{{ firstCounter().label() }}</b></p>
+
+    <app-panel>
+      <h4 panelTitle #panelTitle>Projected heading</h4>
+      <app-counter [start]="1" counterLabel="Projected A" />
+      <app-counter [start]="2" counterLabel="Projected B" />
+    </app-panel>
+    <p>viewChildren(CounterComponent): <b class="counter-count">{{ allCounters().length }}</b> counters,
+      labels = <b class="counter-labels">{{ counterLabels() }}</b></p>
+  </section>
+
+  <section class="card">
+    <h3>Before (v16): &#64;Input / &#64;Output / ngOnChanges</h3>
+    <app-legacy-counter [start]="count()" (changed)="count.set($event)" />
+  </section>
+</div>

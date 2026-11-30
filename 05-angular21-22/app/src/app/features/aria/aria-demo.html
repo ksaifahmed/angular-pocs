@@ -1,0 +1,32 @@
+<h2>Angular Aria <small>(<code>&#64;angular/aria</code> — dev preview in v21, stable in v22)</small></h2>
+
+<section class="card">
+  <h3>Tabs (<code>ngTabs / ngTabList / ngTab / ngTabPanel / ngTabContent</code>)</h3>
+  <div ngTabs>
+    <ul ngTabList [(selectedTab)]="selectedTab" aria-label="Release notes">
+      <li ngTab value="overview">Overview</li>
+      <li ngTab value="v21">v21</li>
+      <li ngTab value="v22">v22</li>
+    </ul>
+    <div ngTabPanel value="overview">
+      <ng-template ngTabContent><p>Headless directives: you own markup and styles.</p></ng-template>
+    </div>
+    <div ngTabPanel value="v21">
+      <ng-template ngTabContent><p>Zoneless by default, Signal Forms (experimental), Vitest.</p></ng-template>
+    </div>
+    <div ngTabPanel value="v22">
+      <ng-template ngTabContent><p>OnPush by default, &#64;Service(), stable resources / forms / aria.</p></ng-template>
+    </div>
+  </div>
+  <p>selectedTab signal: <b id="selected-tab">{{ selectedTab() }}</b></p>
+</section>
+
+<section class="card">
+  <h3>Listbox (<code>ngListbox / ngOption</code>, multi-select)</h3>
+  <ul ngListbox [(value)]="selectedFruits" [multi]="true" aria-label="Fruits">
+    @for (fruit of fruits; track fruit) {
+      <li ngOption [value]="fruit" [label]="fruit">{{ fruit }}</li>
+    }
+  </ul>
+  <p>selected: <b id="selected-fruits">{{ selectedFruits().join(', ') }}</b></p>
+</section>

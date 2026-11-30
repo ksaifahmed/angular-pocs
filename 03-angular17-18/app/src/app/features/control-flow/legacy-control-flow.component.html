@@ -1,0 +1,14 @@
+<p *ngIf="loggedIn; else loginPrompt">Welcome, {{ role }}.</p>
+<ng-template #loginPrompt><p>Please log in.</p></ng-template>
+
+<div [ngSwitch]="role">
+  <p *ngSwitchCase="'admin'">Full access</p>
+  <p *ngSwitchCase="'editor'">Can edit content</p>
+  <p *ngSwitchCase="'viewer'">Read-only</p>
+  <p *ngSwitchDefault>No access</p>
+</div>
+
+<ul>
+  <li *ngFor="let todo of todos; let i = index; trackBy: trackById">{{ i + 1 }}. {{ todo.title }}</li>
+</ul>
+<p *ngIf="todos.length === 0">Nothing to do</p>

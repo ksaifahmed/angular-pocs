@@ -1,0 +1,13 @@
+<header class="shell">
+  <strong>Angular 17 &amp; 18 POC</strong>
+  <nav>
+    @for (link of links; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active" [queryParams]="link.path === '/old-signals' ? { tab: 'queries' } : null">
+        {{ link.label }} <span class="tag">{{ link.version }}</span>
+      </a>
+    }
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>

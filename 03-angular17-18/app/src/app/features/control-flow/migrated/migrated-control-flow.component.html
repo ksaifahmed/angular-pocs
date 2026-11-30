@@ -1,0 +1,31 @@
+@if (loggedIn) {
+  <p>Welcome, {{ role }}.</p>
+} @else {
+  <p>Please log in.</p>
+}
+
+<div>
+  @switch (role) {
+    @case ('admin') {
+      <p>Full access</p>
+    }
+    @case ('editor') {
+      <p>Can edit content</p>
+    }
+    @case ('viewer') {
+      <p>Read-only</p>
+    }
+    @default {
+      <p>No access</p>
+    }
+  }
+</div>
+
+<ul>
+  @for (todo of todos; track trackById(i, todo); let i = $index) {
+    <li>{{ i + 1 }}. {{ todo.title }}</li>
+  }
+</ul>
+@if (todos.length === 0) {
+  <p>Nothing to do</p>
+}

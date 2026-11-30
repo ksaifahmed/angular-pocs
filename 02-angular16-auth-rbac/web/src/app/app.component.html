@@ -1,0 +1,31 @@
+<header>
+  <h1>Angular 16 auth / RBAC POC</h1>
+  <nav>
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <ng-container *ngIf="auth.user() as u; else anon">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
+      <a routerLink="/downloads" routerLinkActive="active">Downloads</a>
+      <a routerLink="/security-demo" routerLinkActive="active">Security demo</a>
+      <a *hasRole="['Manager', 'Admin']" routerLink="/reports" routerLinkActive="active">Reports</a>
+      <a *hasRole="'Admin'" routerLink="/admin" routerLinkActive="active">Admin</a>
+      <span class="user">{{ u.name }} ({{ u.roles.join(', ') }})</span>
+      <button type="button" (click)="auth.logout()">Logout</button>
+    </ng-container>
+    <ng-template #anon>
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    </ng-template>
+  </nav>
+  <p class="hint">Hidden links are UX only - try typing <code>/admin</code> or <code>/reports</code> in the address bar.</p>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<aside class="toasts">
+  <div *ngFor="let t of notify.toasts()" class="toast" [class.error]="t.kind === 'error'" (click)="notify.dismiss(t.id)">
+    {{ t.text }}
+  </div>
+</aside>

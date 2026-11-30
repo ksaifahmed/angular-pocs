@@ -1,0 +1,23 @@
+<header class="shell-header">
+  <h1>{{ title() }}</h1>
+  <p class="sub">
+    Zoneless app (no zone.js) — this counter updates through a signal:
+    <button type="button" class="zoneless-btn" (click)="clicks.update((c) => c + 1)">clicked {{ clicks() }}×</button>
+  </p>
+</header>
+<div class="shell">
+  <nav aria-label="Feature demos">
+    <ul>
+      @for (item of nav; track item.path) {
+        <li>
+          <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+            {{ item.label }} <small>{{ item.version }}</small>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <main>
+    <router-outlet />
+  </main>
+</div>

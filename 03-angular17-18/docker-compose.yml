@@ -1,0 +1,18 @@
+# docker compose run --rm test   |  docker compose up dev  (http://localhost:4203)
+services:
+  test:
+    build: { context: ., target: test }
+    image: ng18-poc-test
+  build:
+    build: { context: ., target: build }
+    image: ng18-poc-build
+  dev:
+    image: node:20-bookworm
+    working_dir: /app
+    volumes:
+      - ./app:/app
+      - ng18_node_modules:/app/node_modules
+    ports: ["4203:4203"]
+    command: bash -c "npm ci && npx ng serve --host 0.0.0.0 --port 4203 --poll 2000"
+volumes:
+  ng18_node_modules:

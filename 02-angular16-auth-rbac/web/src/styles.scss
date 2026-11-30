@@ -1,0 +1,30 @@
+/* Global styles (kept global so component style budgets stay tiny). */
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7fb; }
+header { background: #1d2433; color: #fff; padding: .75rem 1.5rem; }
+header h1 { font-size: 1.1rem; margin: 0 0 .5rem; }
+header nav { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+header a { color: #cdd6f4; text-decoration: none; }
+header a.active { color: #fff; font-weight: 600; border-bottom: 2px solid #89b4fa; }
+header .user { margin-left: auto; color: #a6e3a1; }
+header .hint { color: #9399b2; }
+main { padding: 1rem 1.5rem; max-width: 980px; }
+.hint { color: #5c6370; font-size: .9rem; }
+.error { color: #c0392b; }
+.ok { color: #1e8449; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0; }
+.subnav { display: flex; gap: 1rem; margin: .5rem 0 1rem; }
+.subnav a.active { font-weight: 600; }
+button { padding: .35rem .8rem; border-radius: 4px; border: 1px solid #89b4fa; background: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+form { display: grid; gap: .35rem; max-width: 420px; }
+form label { display: grid; gap: .15rem; }
+form label.inline { display: flex; gap: .4rem; align-items: center; }
+input { padding: .35rem; border: 1px solid #b8c0d0; border-radius: 4px; }
+input.ng-invalid.ng-touched { border-color: #c0392b; }
+table { border-collapse: collapse; }
+td { padding: .3rem .6rem; border-bottom: 1px solid #e1e4ea; vertical-align: top; }
+pre { background: #fff; padding: .75rem; border: 1px solid #e1e4ea; overflow: auto; }
+progress { width: 320px; }
+.toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; }
+.toast { background: #1d2433; color: #fff; padding: .6rem 1rem; border-radius: 4px; cursor: pointer; }
+.toast.error { background: #c0392b; }

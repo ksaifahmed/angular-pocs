@@ -1,0 +1,14 @@
+<h2>OnPush is the default <small>(v22)</small></h2>
+<section class="card">
+  <p>
+    Both children get the <em>same object</em>, which is mutated in place (reference unchanged).
+    The parent re-renders (counter: <b id="parent-renders">{{ renders() }}</b>, parent label <b id="parent-label">{{ config.label }}</b>).
+  </p>
+  <button type="button" id="mutate" (click)="mutateInPlace()">Mutate config in place</button>
+  <app-default-child [config]="config" />
+  <app-eager-child [config]="config" />
+</section>
+<section class="card">
+  <h3>Plain field vs signal in an implicit-OnPush, zoneless component</h3>
+  <app-plain-field />
+</section>

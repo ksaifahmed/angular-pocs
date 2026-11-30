@@ -1,0 +1,36 @@
+<h2>Resources <small>(resource / rxResource / httpResource — stable in v22)</small></h2>
+
+<section class="card">
+  <h3>httpResource</h3>
+  <p>
+    <button type="button" (click)="setUser(1)">User 1</button>
+    <button type="button" (click)="setUser(2)">User 2</button>
+    <button type="button" (click)="setUser(99)">User 99 (404)</button>
+    <button type="button" (click)="setUser(undefined)">None (idle)</button>
+    <button type="button" (click)="user.reload()">Reload</button>
+  </p>
+  <p>status: <b id="user-status">{{ user.status() }}</b> · isLoading: {{ user.isLoading() }} · HTTP {{ user.statusCode() ?? '-' }}</p>
+  @switch (user.status()) {
+    @case ('idle') { <p id="user-idle">No user selected</p> }
+    @case ('loading') { <p id="user-loading">Loading…</p> }
+    @case ('error') { <p id="user-error" class="error">Error: {{ user.error()?.message }}</p> }
+    @default {
+      @if (user.hasValue()) { <p id="user-name">{{ user.value().name }} &lt;{{ user.value().email }}&gt;</p> }
+    }
+  }
+</section>
+
+<section class="card">
+  <h3>resource() + chain()</h3>
+  <p>status: <b id="greeting-status">{{ greeting.status() }}</b></p>
+  @if (greeting.hasValue()) { <p id="greeting">{{ greeting.value() }}</p> }
+</section>
+
+<section class="card">
+  <h3>rxResource</h3>
+  <label>Filter <input #q (input)="query.set(q.value)" /></label>
+  <p>status: {{ users.status() }}</p>
+  <ul>
+    @for (u of users.value(); track u.id) { <li>{{ u.name }}</li> } @empty { <li>no users</li> }
+  </ul>
+</section>

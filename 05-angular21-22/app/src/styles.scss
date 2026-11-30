@@ -1,0 +1,9 @@
+/* Global styles */
+* { box-sizing: border-box; }
+body { margin: 0; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+.error { color: #b00020; font-size: .85rem; margin: .2rem 0; }
+.ok { color: #1b7f3b; }
+.field { display: flex; flex-direction: column; gap: .2rem; margin-bottom: .75rem; max-width: 22rem; }
+code { background: #f4f4f4; padding: 0 .2rem; border-radius: 3px; }
+[aria-selected='true'] { font-weight: 600; }
