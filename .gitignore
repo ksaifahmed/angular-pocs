@@ -1,0 +1,21 @@
+# Portable Node runtimes (~190 MB)
+.tools/
+
+# Build / run / test logs anywhere in the repo
+*.log
+
+# .NET build output (02-angular16-auth-rbac/api, api.Tests)
+bin/
+obj/
+*.user
+.vs/
+
+# Safety net in case a project's own .gitignore misses them
+node_modules/
+.angular/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
